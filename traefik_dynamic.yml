@@ -1,0 +1,17 @@
+http:
+  routers:
+    ephemeral:
+      rule: "PathPrefix(`/pushav`)"       # expose ephemeral server under /pushav
+      service: ephemeral
+      entryPoints:
+        - web                             # frontend calls plain http://
+  services:
+    ephemeral:
+      loadBalancer:
+        servers:
+          - url: "https://127.0.0.1:1234" # ephemeral FastAPI (TLS self-signed)
+      serversTransport: skip-tls
+
+serversTransports:
+  skip-tls:
+    insecureSkipVerify: true
